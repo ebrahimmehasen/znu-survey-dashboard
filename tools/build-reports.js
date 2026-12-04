@@ -246,7 +246,14 @@ function findBrowser() {
   return b;
 }
 
-(async () => {
+function printPdf(browser, htmlPath, pdfPath) {
+  execFileSync(browser, ["--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=15000",
+    `--print-to-pdf=${pdfPath}`, "file:///" + htmlPath.replace(/\\/g, "/")], { stdio: "ignore", timeout: 120000 });
+}
+
+module.exports = { CFG, SCHEMA, loadAnalysis, levelSummary, blank, add, mean, pct, quality, esc, f2, fp, TERM, header, page, CSS, findBrowser, printPdf };
+
+if (require.main === module) (async () => {
   const browser = findBrowser();
   fs.mkdirSync(path.join(outDir, "html"), { recursive: true });
   const used = CFG.forms.filter((f) => f.sheetUrl || f.dataUrl);
