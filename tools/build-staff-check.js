@@ -4,7 +4,8 @@
  * وهل هو موجود في استبيان رضا الطلاب ولا لأ، وتقييمه لو موجود، والأعضاء اللي في الاستبيان ومش في الجدول.
  *
  * الاستخدام:  node tools/build-staff-check.js <ملف الجداول.json> [فولدر الإخراج]
- * شكل ملف الجداول: { programs: { <program id>: { note, levels: { <form id>: [[اللقب, الاسم, المقرر?], ...] } } } }
+ * شكل ملف الجداول: { programs: { <program id>: { note, aliases?: { <اسم الجدول>: [<اسمه في الاستبيان>, ...] },
+ *                                                levels: { <form id>: [[اللقب, الاسم, المقرر?], ...] } } } }
  * (ملف الجداول فيه أسماء، فمكانه فولدر reports/ اللي مش بيترفع)
  */
 const fs = require("fs");
@@ -144,16 +145,18 @@ table.grid tr.miss td { background: #dcdcdc; font-weight: 700; }
       const S = sums.get(form.id);
       const used = new Set();
       const rows = list.map(([title, name, course]) => {
-        const tk = tokens(name);
+        // أسماء بديلة اتأكدنا منها (زي "هناء ضيف" = "هناء عبد المطلب")، من "aliases" في ملف الجداول
+        const names = [name, ...((P.aliases || {})[name] || [])].map(tokens);
+        const sc = (m) => Math.max(...names.map((tk) => score(tk, m.tok)));
         let best = null, bestScore = 0;
         for (const m of pool) {
-          const s = score(tk, m.tok) + (m.formId === form.id ? 0.25 : 0);
+          const s = sc(m) + (m.formId === form.id ? 0.25 : 0);
           if (s > bestScore) { best = m; bestScore = s; }
         }
         const r = { title, name, course };
         if (best && bestScore >= 2) {
           // لو العضو موجود في استبيان نفس المستوى، ناخده من هناك
-          const sameLevel = pool.filter((m) => m.formId === form.id && score(tk, m.tok) >= 2).sort((a, b) => score(tk, b.tok) - score(tk, a.tok))[0];
+          const sameLevel = pool.filter((m) => m.formId === form.id && sc(m) >= 2).sort((a, b) => sc(b) - sc(a))[0];
           const m = sameLevel || best;
           r.match = m;
           if (m.formId === form.id) { r.here = true; used.add(m); } else r.elsewhere = m;
