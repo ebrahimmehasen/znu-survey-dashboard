@@ -19,7 +19,7 @@ const ROSTER = JSON.parse(fs.readFileSync(rosterPath, "utf8"));
 const outDir = path.resolve(process.argv[3] || path.join(path.dirname(rosterPath), "staff-check"));
 
 /* ---------- مطابقة الأسماء ---------- */
-const TITLES = /^(?:أ\.?\s*م\.?\s*د|ا\.?\s*م\.?\s*د|أ\.?\s*د|ا\.?\s*د|م\.?\s*م|د|م|أ|ا|ط)\s*[\/.]\s*/;
+const TITLES = /^(?:طبيب[ةه]?|معيد[ةه]?|أ\.?\s*د\.?\s*م|ا\.?\s*د\.?\s*م|أ\.?\s*م\.?\s*د|ا\.?\s*م\.?\s*د|أ\.?\s*د|ا\.?\s*د|م\.?\s*م|د|م|أ|ا|ط)\s*[\/.]\s*/;
 function tokens(name) {
   let s = String(name || "").replace(TITLES, "")
     .replace(/[ً-ْـ]/g, "")
@@ -29,7 +29,7 @@ function tokens(name) {
     .replace(/(^|\s)عبد\s+ال/g, "$1عبدال").replace(/(^|\s)ابو\s+/g, "$1ابو").replace(/(^|\s)ال\s+/g, "$1ال");
   const t = s.split(/\s+/).filter(Boolean);
   // ألقاب مكتوبة من غير "/" (زي "أ.م.د أحمد") بتطلع حروف لوحدها في الأول
-  while (t.length && /^(ا|م|د|ط|مم|اد|امد)$/.test(t[0])) t.shift();
+  while (t.length && /^(ا|م|د|ط|مم|اد|امد|ادم|طبيب|طبيبه|معيد|معيده)$/.test(t[0])) t.shift();
   return t;
 }
 // فرق حرف واحد (زكي/ذكي، عبدالغني/عبدالمغني) أو جزء من الاسم (نصر/نصرالدين)
@@ -50,7 +50,10 @@ function near(x, y) {
 }
 // كام اسم من اسم الجدول موجود في اسم الاستبيان (بالترتيب مش شرط)، ولازم الاسم الأول يتطابق
 function score(a, b) {
-  if (!a.length || !b.length || !near(a[0], b[0]) || (a[0].length < 4 && a[0] !== b[0])) return 0;
+  // الاسم الأول لازم يتطابق (محمد/محمود مختلفين رغم إن الفرق حرف واحد)،
+  // بس ممكن يختلف في ألف أو ياء جوه الاسم: راندا/رندا، شيرين/شرين
+  const first = (w) => w.replace(/^ال/, "").replace(/(?<=.)[اي]/g, "");
+  if (!a.length || !b.length || first(a[0]) !== first(b[0])) return 0;
   const pool = [...b];
   let hit = 0, exact = 0;
   for (const t of a) {
