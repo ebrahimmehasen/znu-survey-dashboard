@@ -3,51 +3,33 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>داش بورد استطلاع الرأي | جامعة الزقازيق الأهلية</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="robots" content="noindex" />
+  <title>استبيانات الطلاب | جامعة الزقازيق الأهلية</title>
   <link rel="icon" href="assets/img/icon-192.png" />
   <meta name="theme-color" content="#0b0f14" />
-  <link rel="preload" as="image" href="assets/img/campus-bg.webp" />
-  <link rel="stylesheet" href="assets/css/style.css?v=2026112103" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1.5rem;
+      font-family: "Cairo", "Segoe UI", Tahoma, sans-serif; color: #f3f4f6;
+      background: #0b0f14 url("assets/img/campus-bg-sm.webp") center / cover fixed;
+    }
+    .card {
+      max-width: 34rem; padding: 2rem; border-radius: 1.25rem; text-align: center; line-height: 1.9;
+      background: rgb(11 15 20 / 0.72); border: 1px solid rgb(255 255 255 / 0.14);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    }
+    img { width: 84px; height: 84px; }
+    h1 { margin: 0.75rem 0 0.5rem; font-size: 1.4rem; }
+    p { margin: 0.5rem 0; color: #d1d5db; }
+  </style>
 </head>
 <body>
-  <div class="bg" id="bg" aria-hidden="true"></div>
-
-  <div class="layout">
-    <aside class="sidebar glass" id="sidebar">
-      <div class="brand">
-        <img id="logo" alt="شعار الجامعة" />
-        <div>
-          <div class="brand-ar" id="uniNameAr"></div>
-          <div class="brand-en" id="uniNameEn"></div>
-        </div>
-      </div>
-      <nav id="nav"></nav>
-    </aside>
-
-    <main class="main">
-      <header class="topbar glass">
-        <button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button>
-        <div>
-          <h1 id="pageTitle">نظرة عامة</h1>
-          <div class="crumb" id="pageSub"></div>
-        </div>
-        <div class="top-actions">
-          <span class="updated" id="updated"></span>
-          <button class="btn" id="refreshBtn">↻ تحديث</button>
-        </div>
-      </header>
-
-      <section id="content"></section>
-    </main>
-  </div>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-  <script src="assets/js/config.js?v=2026112103"></script>
-  <script src="assets/js/analyze.js?v=2026112103"></script>
-  <script src="assets/js/app.js?v=2026112103"></script>
+  <main class="card">
+    <img src="assets/img/logo.webp" alt="شعار جامعة الزقازيق الأهلية" />
+    <h1>استبيانات الطلاب اتنقلت لبوابة الجامعة</h1>
+    <p>استبيانات قياس رضا الطلاب عن أعضاء هيئة التدريس ونتايجها بقت جزء من بوابة جامعة الزقازيق الأهلية (ZNU Portal).</p>
+    <p>الطلاب بيقيّموا من التطبيق، والنتايج في لوحة التحكم للدعم الفني وإدارة الجامعة.</p>
+  </main>
 </body>
 </html>
